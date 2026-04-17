@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Syne:wght@400..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-void: #080808;
+  --color-sand: #E8D5B0;
+  --color-moss: #3DFF7A;
+  --color-sienna: #C4622D;
+  --color-mist: #D4E8E4;
+  --color-graphite: #2A2A2A;
+  --color-dust: #8C7B6B;
+
+  --font-bebas: "Bebas Neue", sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Syne", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-void text-mist font-sans selection:bg-moss selection:text-void overflow-x-hidden;
+    cursor: crosshair;
+  }
+
+  h1, h2, h3, h4, .font-bebas {
+    @apply font-bebas;
+  }
+
+  .font-serif {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .text-stroke {
+    -webkit-text-stroke: 1px currentColor;
+    color: transparent;
+  }
+
+  .film-grain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  .lerp-scroll {
+    scroll-behavior: smooth;
+  }
+
+  .split-tone {
+    filter: contrast(1.1) saturate(0.8) sepia(0.2);
+  }
+
+  .photo-hover:hover {
+    filter: contrast(1.2) saturate(1) sepia(0) brightness(1.1);
+    transform: scale(1.02);
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-void;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-moss;
+}
